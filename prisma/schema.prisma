@@ -10,6 +10,7 @@ datasource db {
 model Composer {
   id           Int           @id @default(autoincrement())
   name         String
+  era          String?
   compositions Composition[]
 }
 

@@ -40,8 +40,10 @@ async function main() {
   console.log('\n--- MANY-TO-MANY: CREATE & CONNECT ---');
 
   // First, create a Tag
-  const newTag = await prisma.tag.create({
-    data: { name: 'Gregorian Chant' },
+  const newTag = await prisma.tag.upsert({
+    where: { name: 'Medieval Polyphony' },
+    update: {}, // Do nothing if it already exists
+    create: { name: 'Medieval Polyphony' }, // Only create it if it's missing
   });
   console.log('Created Tag:', newTag);
 
@@ -68,6 +70,14 @@ async function main() {
     include: { tags: true, composer: true },
   });
   console.log(chantCompositions);
+
+  // 5. UPDATE WITH NEW FIELD
+  console.log('\n--- UPDATE WITH NEW FIELD ---');
+  const composerWithEra = await prisma.composer.update({
+    where: { id: 2 },
+    data: { era: 'Medieval' },
+  });
+  console.log(composerWithEra);
 }
 
 main()
