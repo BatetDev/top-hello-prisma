@@ -1,4 +1,7 @@
 {
+  "name": "top-hello-prisma",
+  "version": "1.0.0",
+  "type": "module",
   "devDependencies": {
     "prisma": "^7.10.1"
   },
