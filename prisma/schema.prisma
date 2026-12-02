@@ -1,8 +1,3 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Get a free hosted Postgres database in seconds: `npx create-db`
-
 generator client {
   provider = "prisma-client-js"
   output   = "../generated/prisma"
@@ -12,18 +7,22 @@ datasource db {
   provider = "postgresql"
 }
 
-model User {
-  id  Int   @id @default(autoincrement())
-  email String @unique
-  name String?
-  posts Post[]
+model Composer {
+  id           Int           @id @default(autoincrement())
+  name         String
+  compositions Composition[]
 }
 
-model Post {
-  id Int @id @default(autoincrement())
-  title String
-  content String?
-  published Boolean @default(false)
-  author User @relation(fields: [authorId], references: [id])
-  authorId Int
+model Composition {
+  id         Int      @id @default(autoincrement())
+  title      String
+  composer   Composer @relation(fields: [composerId], references: [id])
+  composerId Int
+  tags       Tag[]
+}
+
+model Tag {
+  id           Int           @id @default(autoincrement())
+  name         String        @unique
+  compositions Composition[]
 }
